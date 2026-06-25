@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ELAY DIGITAL — Design System
+   Colors extracted from logo: orange → pink → purple → blue → cyan
+   ============================================================ */
+
+@theme {
+  /* Brand palette (from logo extraction) */
+  --color-orange: #ff8f1c;
+  --color-orange-hot: #ff5e3a;
+  --color-pink: #ff2a85;
+  --color-magenta: #e0249b;
+  --color-purple: #8f26e1;
+  --color-violet: #5a2ee6;
+  --color-blue: #1c69ff;
+  --color-azure: #0088ff;
+  --color-cyan: #00c3ff;
+  --color-cyan-bright: #00f2fe;
+
+  /* Cinematic deep backgrounds — never flat black */
+  --color-void: #05030a;
+  --color-abyss: #0a0612;
+  --color-deep: #0f0a1a;
+  --color-velvet: #140d24;
+  --color-twilight: #1a1130;
+
+  /* Ink / text */
+  --color-ink: #f4f1fb;
+  --color-ink-soft: #b8aecf;
+  --color-ink-muted: #7a6f96;
+
+  /* Typography */
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  /* Easing */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.1, 1);
+
+  /* Fluid type scale */
+  --text-fluid-hero: clamp(2.75rem, 8vw, 7rem);
+  --text-fluid-display: clamp(2rem, 5vw, 4rem);
+  --text-fluid-section: clamp(1.75rem, 4vw, 3rem);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Lenis handles smoothing */
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-void);
+  color: var(--color-ink);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(255, 42, 133, 0.35);
+  color: #fff;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hide default cursor on desktop (custom cursor used) */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a,
+  button,
+  [data-cursor="hover"] {
+    cursor: none;
+  }
+}
+
+/* ============================================================
+   Cinematic ambient backgrounds
+   ============================================================ */
+.bg-cinematic {
+  background-color: var(--color-void);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(142, 38, 225, 0.18), transparent 60%),
+    radial-gradient(ellipse 70% 60% at 85% 20%, rgba(255, 42, 133, 0.14), transparent 55%),
+    radial-gradient(ellipse 90% 60% at 50% 100%, rgba(0, 195, 255, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(28, 105, 255, 0.10), transparent 55%);
+  background-attachment: fixed;
+}
+
+.bg-velvet {
+  background-color: var(--color-abyss);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(142, 38, 225, 0.12), transparent 60%);
+}
+
+/* Subtle grain texture for depth */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ============================================================
+   Brand gradients
+   ============================================================ */
+.gradient-brand {
+  background: linear-gradient(110deg,
+    var(--color-orange) 0%,
+    var(--color-pink) 28%,
+    var(--color-purple) 55%,
+    var(--color-blue) 78%,
+    var(--color-cyan) 100%);
+}
+
+.gradient-brand-text {
+  background: linear-gradient(110deg,
+    #ff8f1c 0%, #ff2a85 30%, #8f26e1 58%, #1c69ff 80%, #00f2fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.gradient-warm {
+  background: linear-gradient(120deg, var(--color-orange), var(--color-pink));
+}
+.gradient-cool {
+  background: linear-gradient(120deg, var(--color-purple), var(--color-cyan));
+}
+
+/* Glow utilities */
+.glow-orange { box-shadow: 0 0 40px -8px rgba(255, 94, 58, 0.5); }
+.glow-pink   { box-shadow: 0 0 40px -8px rgba(255, 42, 133, 0.5); }
+.glow-purple { box-shadow: 0 0 40px -8px rgba(142, 38, 225, 0.5); }
+.glow-cyan   { box-shadow: 0 0 40px -8px rgba(0, 195, 255, 0.5); }
+
+.text-glow {
+  text-shadow: 0 0 30px rgba(255, 42, 133, 0.35);
+}
+
+/* ============================================================
+   Glassmorphism / premium surfaces
+   ============================================================ */
+.glass {
+  background: rgba(20, 13, 36, 0.55);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-strong {
+  background: rgba(15, 10, 26, 0.82);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hairline {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ============================================================
+   Typography helpers
+   ============================================================ */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+.font-serif   { font-family: var(--font-serif); }
+
+.text-balance { text-wrap: balance; }
+
+.tracking-tightest { letter-spacing: -0.04em; }
+
+/* ============================================================
+   Custom scrollbar (subtle)
+   ============================================================ */
+::-webkit-scrollbar { width: 0px; background: transparent; }
+
+/* ============================================================
+   Reveal line mask
+   ============================================================ */
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* ============================================================
+   Floating orbs / ambient blobs
+   ============================================================ */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ============================================================
+   Marquee
+   ============================================================ */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* ============================================================
+   Shimmer
+   ============================================================ */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
